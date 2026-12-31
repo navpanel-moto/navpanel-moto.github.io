@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
+<title>Instalación gratuita · NavPanel</title><meta name="description" content="Instalación gratuita de NavPanel"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"></head>
+<body class="doc"><header><a class="brand" href="index.html">NavPanel</a><nav><a href="instalar.html">Instalar</a></nav></header>
+<main><h1>Instalación gratuita, paso a paso</h1>
+<p>Se hace desde un ordenador con Windows, macOS o Linux. Lleva cerca de una hora la primera vez y usa la línea de órdenes.</p>
+<h2>Qué hace falta</h2>
+<ul><li>La placa Waveshare ESP32-S3-Touch-AMOLED-1.8.</li><li>Un cable USB-C <strong>de datos</strong>. Muchos cables solo cargan.</li><li>Un móvil con Android 8 o posterior y Google Maps.</li><li><a href="https://www.python.org/downloads/">Python 3</a> en el ordenador. En Windows, marcar «Add python.exe to PATH» al instalarlo.</li><li>El archivo <code>navpanel-x.y.z.bin</code>.</li></ul>
+<p>En las órdenes de abajo, <code>python</code> puede llamarse <code>python3</code> en macOS y Linux.</p>
+<h2>1. Preparar la herramienta de grabación</h2>
+<pre><code>python -m pip install &quot;esptool&lt;5&quot;</code></pre>
+<h2>2. Encontrar la placa</h2>
+<p>Enchufarla al ordenador y ver qué puerto aparece:</p>
+<ul><li><strong>Windows:</strong> Administrador de dispositivos, «Puertos (COM y LPT)». Será <code>COM3</code> o parecido.</li><li><strong>macOS:</strong> <code>ls /dev/cu.usbmodem*</code></li><li><strong>Linux:</strong> <code>ls /dev/ttyACM*</code>. El usuario debe pertenecer al grupo <code>dialout</code>.</li></ul>
+<p>En los pasos siguientes hay que cambiar <code>COM3</code> por el puerto propio.</p>
+<h2>3. Guardar una copia del firmware original</h2>
+<p><strong>No saltarse este paso.</strong> Es la única forma de volver atrás.</p>
+<pre><code>python -m esptool --chip esp32s3 --port COM3 read_flash 0x0 0x1000000 copia-original.bin</code></pre>
+<p>El archivo debe ocupar exactamente 16 777 216 bytes. Guardarlo en un sitio seguro.</p>
+<p>Si no conecta: desenchufar la placa, mantener pulsado el botón BOOT, volver a enchufarla y repetir.</p>
+<h2>4. Grabar NavPanel</h2>
+<p>Desde la carpeta donde está el archivo, y con su nombre real:</p>
+<pre><code>python -m esptool --chip esp32s3 --port COM3 write_flash 0x0 navpanel-x.y.z.bin</code></pre>
+<p>Debe terminar con «Hash of data verified». Desenchufar y volver a enchufar: la pantalla muestra el reloj.</p>
+<p>Para actualizar más adelante se usa la misma orden. Borra los ajustes, la calibración y el emparejamiento.</p>
+<h2>5. Instalar la app</h2>
+<p>Mientras no esté en Google Play, se instala desde el ordenador con <a href="https://developer.android.com/tools/releases/platform-tools">las herramientas de Android</a>. Abrir el archivo desde el propio móvil no suele funcionar: Play Protect bloquea las apps que leen notificaciones.</p>
+<ol><li>En el móvil, activar las opciones de desarrollador (siete toques en «Número de compilación») y, dentro, la depuración USB. En Xiaomi, también «Instalar vía USB».</li><li>Conectar el móvil, aceptar el aviso y ejecutar, con el nombre real del archivo:<pre><code>adb install -r navpanel-x.y.z.apk</code></pre></li><li>Desactivar la depuración USB al terminar.</li></ol>
+<h2>6. Enlazar el móvil y la pantalla</h2>
+<ol><li>Abrir NavPanel y completar «Falta por preparar»: ubicación precisa, lectura de notificaciones y batería sin restricciones. Si aparece «Ajuste restringido», abrir la ficha de la app, tocar los tres puntos, elegir «Permitir ajustes restringidos» y repetir.</li><li>«Buscar pantalla», elegirla y escribir el código que muestra.</li><li>Iniciar una ruta en Google Maps, con la moto parada. La maniobra debe aparecer en la pantalla.</li></ol>
+<h2>7. Calibrar la inclinación</h2>
+<p>Con la pantalla en su soporte y la moto vertical y quieta: página Ajustes, deslizar hacia arriba y mantener pulsado un segundo «Calibrar moto vertical».</p>
+<h2>Volver al firmware original</h2>
+<pre><code>python -m esptool --chip esp32s3 --port COM3 write_flash 0x0 copia-original.bin</code></pre></main>
+<footer><nav><a href="condiciones.html">Condiciones</a><a href="privacidad.html">Privacidad</a><a href="licencias.html">Licencias</a></nav>
+<p>Proyecto independiente, sin relación con Google ni con Waveshare. Esta página no usa cookies.</p></footer></body></html>

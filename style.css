@@ -1,0 +1,34 @@
+/* La misma señalización que el portal: azul de autovía, filete blanco y Overpass, la letra de las señales. */
+@font-face{font-family:Overpass;font-weight:400;font-display:swap;src:url(overpass-400.ttf)}
+@font-face{font-family:Overpass;font-weight:600;font-display:swap;src:url(overpass-600.ttf)}
+@font-face{font-family:Overpass;font-weight:800;font-display:swap;src:url(overpass-800.ttf)}
+:root{--sign:#00498f;--on:#fff;--bg:#eceff1;--card:#fff;--ink:#17222c;--dim:#536271;--line:#c3ccd3;--warn:#ffc72c;--link:#00498f;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--sign:#014a90;--bg:#1a2127;--card:#242d35;--ink:#eef2f5;--dim:#a5b2bd;--line:#45525d;--link:#8dc3ff;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 Overpass,sans-serif}
+header,main,footer{max-width:1040px;margin:auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;min-height:72px}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+a{color:var(--link)}:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.brand{font-weight:800;font-size:24px;color:var(--ink);text-decoration:none}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.1;font-weight:800;margin:0 0 18px;text-wrap:balance}
+h2{font-size:26px;line-height:1.2;font-weight:800;margin:0 0 12px}
+p,ul,ol{margin:0 0 16px;max-width:66ch}li{margin:6px 0}
+section{margin:64px 0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:48px;align-items:center;margin-top:8px;padding:44px 48px;border-radius:20px;background:var(--sign);color:var(--on);box-shadow:inset 0 0 0 6px var(--sign),inset 0 0 0 9px var(--on)}
+.hero p{font-size:20px}
+.screen{display:block;width:100%;height:auto;background:#000;border:8px solid #000;border-radius:26px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
+.button{display:inline-block;padding:11px 20px 9px;border-radius:8px;border:2px solid var(--sign);background:var(--sign);color:var(--on);font-weight:600;font-size:18px;text-decoration:none}
+.button.second{background:transparent;border-color:var(--link);color:var(--link)}
+.hero .button{background:var(--on);border-color:var(--on);color:#00498f}.hero .second{background:transparent;color:var(--on)}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:20px 0 24px}figure{margin:0}figcaption{margin-top:12px}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:24px}.ways>div{background:var(--card);border-radius:14px;padding:28px}
+.price{font-size:32px;font-weight:800;line-height:1.1}
+.care{background:var(--warn);color:#17222c;border-radius:14px;padding:28px}.care a{color:inherit}.care p{margin:0}
+footer{border-top:1px solid var(--line);margin-top:64px;padding-top:24px;padding-bottom:40px;font-size:16px;color:var(--dim)}footer p{margin-top:16px}
+.doc main{max-width:800px;padding-top:24px}.doc h2{margin-top:40px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;font-size:15px;line-height:1.5}code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}pre code{font-size:1em}
+.scroll{overflow-x:auto;margin-bottom:16px}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;vertical-align:top;padding:10px 14px 8px 0;border-bottom:1px solid var(--line)}
+mark{background:var(--warn);color:#17222c;padding:0 4px;border-radius:3px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:32px 28px;gap:28px}.hero .screen{max-width:230px}.shots{grid-template-columns:1fr;max-width:280px}.ways{grid-template-columns:1fr}section{margin:44px 0}}
